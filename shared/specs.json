@@ -1,0 +1,151 @@
+{
+  "$schema_note": "权威规格数据源。前后端共享，SEO 页面/UI/工具都读这份，保证一致。min_kb/max_kb 为 KB；null 表示无该约束。verify_status: verified / passthrough(各考点高校不一, UI 可填) / unverified(先占通行值, 上线前补官方)。",
+  "update_date": "2026-10-19",
+  "specs": [
+    {
+      "id": "us-visa-ds160",
+      "category": "visa",
+      "country": "US",
+      "i18n": { "en": "US Visa (DS-160)", "zh": "美签 DS-160", "ja": "米国ビザ (DS-160)" },
+      "min_dim": [600, 600], "max_dim": [1200, 1200], "aspect": "1:1",
+      "min_kb": null, "max_kb": 240,
+      "format": "JPEG", "bg": "white", "max_age_days": 90,
+      "verify_status": "verified",
+      "notes": "Square JPEG 600–1200px, ≤240KB, white/off-white background, within 6 months."
+    },
+    {
+      "id": "us-passport",
+      "category": "passport",
+      "country": "US",
+      "i18n": { "en": "US Passport", "zh": "美国护照", "ja": "米国パスポート" },
+      "min_dim": [600, 600], "max_dim": [600, 600], "aspect": "1:1",
+      "min_kb": null, "max_kb": 240,
+      "format": "JPEG", "bg": "white", "max_age_days": null,
+      "verify_status": "verified",
+      "notes": "2x2 in (51x51mm), head 1–1 3/8 in. Digital upload ≤240KB square."
+    },
+    {
+      "id": "cn-passport",
+      "category": "passport",
+      "country": "CN",
+      "i18n": { "en": "China Passport", "zh": "中国护照", "ja": "中国パスポート" },
+      "min_dim": [450, 590], "max_dim": [550, 690], "aspect": "45:59",
+      "min_kb": null, "max_kb": null,
+      "format": "JPG", "bg": "white", "max_age_days": null,
+      "verify_status": "unverified",
+      "notes": "45x59mm. Digital spec varies by application channel; KB limit set per system."
+    },
+    {
+      "id": "schengen-visa",
+      "category": "visa",
+      "country": "Schengen",
+      "i18n": { "en": "Schengen Visa", "zh": "申根签证", "ja": "シェゲンビザ" },
+      "min_dim": [413, 531], "max_dim": [413, 531], "aspect": "35:45",
+      "min_kb": null, "max_kb": 450,
+      "format": "JPEG", "bg": "white_or_lightgrey", "max_age_days": 90,
+      "verify_status": "unverified",
+      "notes": "35x45mm ICAO. France requires light-grey background; others white. KB varies by country/portal (typ. 60–450KB)."
+    },
+    {
+      "id": "japan-visa",
+      "category": "visa",
+      "country": "JP",
+      "i18n": { "en": "Japan Visa", "zh": "日本签证", "ja": "日本ビザ" },
+      "min_dim": [472, 354], "max_dim": [472, 354], "aspect": "35:45",
+      "min_kb": 5, "max_kb": 999,
+      "format": "JPEG", "bg": "white", "max_age_days": 90,
+      "verify_status": "unverified",
+      "notes": "45x35mm, head 27±2mm, white bg. Some systems require 5–999KB → needs min_kb padding."
+    },
+    {
+      "id": "korea-visa",
+      "category": "visa",
+      "country": "KR",
+      "i18n": { "en": "Korea Visa", "zh": "韩国签证", "ja": "韓国ビザ" },
+      "min_dim": [413, 531], "max_dim": [413, 531], "aspect": "35:45",
+      "min_kb": null, "max_kb": 300,
+      "format": "JPEG", "bg": "white", "max_age_days": 90,
+      "verify_status": "unverified",
+      "notes": "35x45mm pure white. K-ETA accepts common digital sizes."
+    },
+    {
+      "id": "canada-visa",
+      "category": "visa",
+      "country": "CA",
+      "i18n": { "en": "Canada Visa", "zh": "加拿大签证", "ja": "カナダビザ" },
+      "min_dim": [500, 500], "max_dim": [3000, 3000], "aspect": "1:1",
+      "min_kb": null, "max_kb": 10240,
+      "format": "JPEG", "bg": "white", "max_age_days": null,
+      "verify_status": "unverified",
+      "notes": "Impassport biometric: 500x500–3000x3000 px square, face 50–70% width, min 500KB digital upload."
+    },
+    {
+      "id": "australia-visa",
+      "category": "visa",
+      "country": "AU",
+      "i18n": { "en": "Australia Visa", "zh": "澳大利亚签证", "ja": "オーストラリアビザ" },
+      "min_dim": [472, 635], "max_dim": [472, 635], "aspect": "35:47",
+      "min_kb": null, "max_kb": 500,
+      "format": "JPEG", "bg": "white", "max_age_days": null,
+      "verify_status": "unverified",
+      "notes": "ICAO 35x47mm. Upload via ImmiAccount, JPEG, face straight on."
+    },
+    {
+      "id": "uk-visa",
+      "category": "visa",
+      "country": "UK",
+      "i18n": { "en": "UK Visa", "zh": "英国签证", "ja": "イギリスビザ" },
+      "min_dim": [600, 750], "max_dim": [600, 750], "aspect": "3:4",
+      "min_kb": null, "max_kb": 100,
+      "format": "JPEG", "bg": "plain_light", "max_age_days": null,
+      "verify_status": "unverified",
+      "notes": "45x35mm, min 600x750 px, 95–160KB typical, plain light background, no glasses."
+    },
+    {
+      "id": "germany-visa",
+      "category": "visa",
+      "country": "DE",
+      "i18n": { "en": "Germany Visa (Schengen)", "zh": "德国（申根）签证", "ja": "ドイツビザ（シェゲン）" },
+      "min_dim": [413, 531], "max_dim": [413, 531], "aspect": "35:45",
+      "min_kb": null, "max_kb": 450,
+      "format": "JPEG", "bg": "white", "max_age_days": 6,
+      "verify_status": "unverified",
+      "notes": "35x45mm ICAO, white bg, within 6 months."
+    },
+    {
+      "id": "kaoyan",
+      "category": "exam",
+      "country": "CN",
+      "i18n": { "en": "China Grad Exam (YanXin)", "zh": "考研报名（学信网）", "ja": "中国大学院入試" },
+      "min_dim": [480, 640], "max_dim": [480, 640], "aspect": "3:4",
+      "min_kb": null, "max_kb": null,
+      "kb_user_fill": true,
+      "format": "JPG", "bg": "white", "max_age_days": 90,
+      "verify_status": "passthrough",
+      "notes": "480x640px 3:4, JPG, 蓝/白→2027 起统一白底。KB 上限各考点不一（个别 ≤50KB），官方不公示，上传时才校验 → UI 让用户填报考点要求的具体 KB。"
+    },
+    {
+      "id": "cet46",
+      "category": "exam",
+      "country": "CN",
+      "i18n": { "en": "CET-4/6 (College English)", "zh": "四六级（CET4/6）", "ja": "大英四六级" },
+      "min_dim": [144, 192], "max_dim": [295, 413], "aspect": "3:4",
+      "min_kb": 20, "max_kb": 200,
+      "kb_user_fill": true,
+      "format": "JPG", "bg": "white_or_lightblue", "max_age_days": null,
+      "verify_status": "passthrough",
+      "notes": "常见 144x192 / 295x413 px，20–200KB（部分校 ≤60KB），白或浅蓝底(100,197,255)。各高校不一 → UI 可填 KB + 选背景色。"
+    },
+    {
+      "id": "jiaozizheng",
+      "category": "exam",
+      "country": "CN",
+      "i18n": { "en": "Teaching Certificate (NTES)", "zh": "教师资格证（笔试）", "ja": "教員資格証" },
+      "min_dim": [300, 400], "max_dim": [300, 400], "aspect": "3:4",
+      "min_kb": 50, "max_kb": 190,
+      "format": "JPG", "bg": "white", "max_age_days": 180,
+      "verify_status": "unverified",
+      "notes": "宽300×高400px，50–190KB，JPG，白底，近6个月。区间需 min_kb padding。"
+    }
+  ]
+}

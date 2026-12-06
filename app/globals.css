@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0a0a0f;
+  color: #e7e5e4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* 噪点叠加，营造暗房质感 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* 选中态 */
+::selection {
+  background: #5eead4;
+  color: #0a0a0f;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #12121a; }
+::-webkit-scrollbar-thumb {
+  background: #262633;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { background: #134e4a; }
+
+@layer components {
+  /* 暗房卡片 */
+  .card {
+    @apply bg-ink-soft border border-ink-line rounded-lg;
+    position: relative;
+  }
+
+  /* 主要按钮 — 青碧发光 */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md
+           bg-accent text-ink font-medium text-sm
+           transition-all duration-200
+           hover:bg-accent-hover hover:shadow-[0_0_24px_rgba(94,234,212,0.35)]
+           active:translate-y-px;
+  }
+  .btn-primary:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+  }
+  .btn-primary:disabled:hover {
+    box-shadow: none;
+  }
+
+  /* 次要按钮 — 边框 */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md
+           border border-ink-line text-fog-dim text-sm
+           transition-all duration-200
+           hover:border-accent hover:text-accent hover:bg-accent/5;
+  }
+  .btn-ghost:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* 危险按钮 */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md
+           border border-red-900/50 text-red-400 text-sm
+           transition-all duration-200
+           hover:bg-red-950/30 hover:border-red-600;
+  }
+
+  /* 输入框 / 下拉 */
+  .input {
+    @apply w-full bg-ink-lift border border-ink-line rounded-md
+           px-3 py-2 text-sm text-fog transition-colors;
+  }
+  .input:focus {
+    outline: none;
+    border-color: #5eead4;
+    box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.3);
+  }
+
+  /* 数字/规格 mono 文本 */
+  .mono-data {
+    @apply font-mono text-accent tabular-nums;
+  }
+
+  /* 分隔标题 — 装饰左侧竖条 */
+  .section-title {
+    @apply text-xs uppercase tracking-[0.2em] text-fog-mute font-medium
+           flex items-center gap-3;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 12px;
+    background: #5eead4;
+    border-radius: 9999px;
+  }
+
+  /* 色块按钮（背景色切换） */
+  .swatch {
+    @apply w-12 h-12 rounded-md border-2 transition-all duration-200 cursor-pointer;
+  }
+  .swatch:hover {
+    transform: scale(1.05);
+  }
+  .swatch[data-active="true"] {
+    border-color: #5eead4;
+    box-shadow: 0 0 20px rgba(94, 234, 212, 0.4);
+  }
+  .swatch[data-active="false"] {
+    border-color: #262633;
+    opacity: 0.6;
+  }
+  .swatch[data-active="false"]:hover {
+    opacity: 1;
+  }
+}
+
+/* 上传虚线框动画 */
+@keyframes dash-march {
+  to { background-position: 40px 0; }
+}
+.dropzone {
+  background-image:
+    linear-gradient(90deg, #262633 50%, transparent 50%),
+    linear-gradient(90deg, #262633 50%, transparent 50%),
+    linear-gradient(0deg, #262633 50%, transparent 50%),
+    linear-gradient(0deg, #262633 50%, transparent 50%);
+  background-size: 20px 1px, 20px 1px, 1px 20px, 1px 20px;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  transition: all 0.3s;
+}
+.dropzone:hover {
+  background-image:
+    linear-gradient(90deg, #5eead4 50%, transparent 50%),
+    linear-gradient(90deg, #5eead4 50%, transparent 50%),
+    linear-gradient(0deg, #5eead4 50%, transparent 50%),
+    linear-gradient(0deg, #5eead4 50%, transparent 50%);
+  animation: dash-march 1s linear infinite;
+}
+
+/* 扫描线效果（暗房"曝光"意象） */
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #5eead4 50%,
+    transparent 100%
+  );
+  opacity: 0.08;
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
