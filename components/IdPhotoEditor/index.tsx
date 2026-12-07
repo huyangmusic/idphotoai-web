@@ -57,6 +57,7 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
       setProcessed(null);
       setKb({});
       setIssues(null);
+      setPreviewMode("original"); // 上传后立即显示原图
     };
     reader.readAsDataURL(f);
   }
@@ -142,7 +143,8 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
   }
 
   const passed = issues?.every((i) => i.severity !== "error") ?? null;
-  const displayImg = previewMode === "original" ? origDataUrl : processed;
+  // 显示图：processed 优先，未处理时 fallback 到 origDataUrl
+  const displayImg = previewMode === "processed" && processed ? processed : origDataUrl;
 
   return (
     <div className="grid lg:grid-cols-[1fr_380px] gap-6">
