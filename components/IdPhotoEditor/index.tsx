@@ -9,6 +9,110 @@ import { compositeBackground } from "@/lib/privacy-engine";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
 
+type Lang = "en" | "zh" | "ja";
+
+const COPY = {
+  en: {
+    step1: "01 / Target spec",
+    step2: "02 / Develop",
+    step3: "03 / Background",
+    step4: "04 / Verify",
+    step5: "05 / Export",
+    dropHere: "Drop photo here",
+    formats: "JPG · PNG · HEIC · AVIF",
+    orClick: "or click to browse",
+    selectSpec: "— Select specification —",
+    runAI: "Run AI development",
+    developing: "Developing…",
+    privacyLabel: "Privacy mode",
+    privacyDesc: "composite locally in browser, photo never leaves your device",
+    reComposite: "Re-composite locally",
+    selectedBg: "Selected:",
+    kbCompression: "KB compression",
+    complianceCheck: "Compliance check",
+    pass: "PASS",
+    issues: (n: number) => `${n} issues`,
+    downloadPhoto: "Download photo",
+    printSheet: "Print sheet (10 copies)",
+    deleteMy: "Delete my photos",
+    replace: "Replace photo",
+    original: "Original",
+    developed: "Developed",
+    imgLoadFail: "Image preview failed — format may not be supported by your browser (try JPG/PNG)",
+    backendDown: "Please ensure backend :8200 and infer :8100 are running",
+    needMatte: "Local composite requires running 'Develop' first to get the matte",
+    layoutFail: "Layout failed",
+    inferOffline: "infer offline",
+    error: "Error",
+  },
+  zh: {
+    step1: "01 / 目标规格",
+    step2: "02 / 显影",
+    step3: "03 / 背景色",
+    step4: "04 / 校验",
+    step5: "05 / 导出",
+    dropHere: "把照片拖到这里",
+    formats: "JPG · PNG · HEIC · AVIF",
+    orClick: "或点击选择文件",
+    selectSpec: "— 选择证件规格 —",
+    runAI: "开始 AI 显影",
+    developing: "显影中…",
+    privacyLabel: "隐私模式",
+    privacyDesc: "在浏览器本地合成，照片不离开你的设备",
+    reComposite: "本地重新合成",
+    selectedBg: "已选：",
+    kbCompression: "KB 压缩",
+    complianceCheck: "合规检测",
+    pass: "通过",
+    issues: (n: number) => `${n} 项问题`,
+    downloadPhoto: "下载证件照",
+    printSheet: "打印排版（10 张）",
+    deleteMy: "删除我的照片",
+    replace: "更换照片",
+    original: "原图",
+    developed: "成品",
+    imgLoadFail: "预览失败 — 浏览器可能不支持此格式（建议用 JPG/PNG）",
+    backendDown: "请确认后端 :8200 与 infer :8100 已启动",
+    needMatte: "本地合成需要先点一次「显影」拿到 matte",
+    layoutFail: "拼版失败",
+    inferOffline: "infer 服务离线",
+    error: "错误",
+  },
+  ja: {
+    step1: "01 / 規格",
+    step2: "02 / 現像",
+    step3: "03 / 背景色",
+    step4: "04 / 検証",
+    step5: "05 / 出力",
+    dropHere: "写真をここにドロップ",
+    formats: "JPG · PNG · HEIC · AVIF",
+    orClick: "またはクリックして選択",
+    selectSpec: "— 規格を選択 —",
+    runAI: "AI 現像を開始",
+    developing: "現像中…",
+    privacyLabel: "プライバシーモード",
+    privacyDesc: "ブラウザ内で合成、写真は外部に送信されません",
+    reComposite: "ローカル再合成",
+    selectedBg: "選択中：",
+    kbCompression: "KB 圧縮",
+    complianceCheck: "合规チェック",
+    pass: "合格",
+    issues: (n: number) => `${n} 件の問題`,
+    downloadPhoto: "写真をダウンロード",
+    printSheet: "プリント用レイアウト（10 枚）",
+    deleteMy: "写真を削除",
+    replace: "写真を変更",
+    original: "元画像",
+    developed: "仕上がり",
+    imgLoadFail: "プレビュー失敗 — ブラウザが形式に未対応の可能性（JPG/PNG をお試しください）",
+    backendDown: "バックエンド :8200 と infer :8100 が起動しているか確認してください",
+    needMatte: "ローカル合成には先に「現像」で matte を取得してください",
+    layoutFail: "レイアウト失敗",
+    inferOffline: "infer オフライン",
+    error: "エラー",
+  },
+} as const;
+
 // 背景色（真实色块 + 名称）
 const BG_OPTIONS = [
   { id: "white", label: "White", hex: "#ffffff" },
@@ -31,7 +135,14 @@ function dataUrlToB64(d: string) {
   return d.split(",")[1];
 }
 
-export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: string }) {
+export default function IdPhotoEditor({
+  defaultSpecId,
+  lang = "en",
+}: {
+  defaultSpecId?: string;
+  lang?: Lang;
+}) {
+  const t = COPY[lang] ?? COPY.en;
   const fileRef = useRef<HTMLInputElement>(null);
   const [spec, setSpec] = useState<Spec | undefined>(
     defaultSpecId ? getSpec(defaultSpecId) : undefined,
@@ -45,10 +156,12 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
   const [issues, setIssues] = useState<Issue[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [previewMode, setPreviewMode] = useState<"original" | "processed">("processed");
+  const [previewMode, setPreviewMode] = useState<"original" | "processed">("original");
+  const [imgError, setImgError] = useState(false);
 
   async function onFile(f: File) {
     setErr(null);
+    setImgError(false);
     const reader = new FileReader();
     reader.onload = () => {
       const d = reader.result as string;
@@ -58,6 +171,9 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
       setKb({});
       setIssues(null);
       setPreviewMode("original"); // 上传后立即显示原图
+    };
+    reader.onerror = () => {
+      setErr(`FileReader error: ${reader.error?.message ?? "unknown"}`);
     };
     reader.readAsDataURL(f);
   }
@@ -162,20 +278,26 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
               </svg>
             </div>
             <div className="text-center">
-              <div className="text-base font-medium text-fog">Drop photo here</div>
-              <div className="text-xs mt-2 font-mono">JPG · PNG · HEIC · AVIF</div>
+              <div className="text-base font-medium text-fog">{t.dropHere}</div>
+              <div className="text-xs mt-2 font-mono">{t.formats}</div>
             </div>
-            <div className="text-xs">or click to browse</div>
+            <div className="text-xs">{t.orClick}</div>
           </button>
         ) : (
           <>
             {/* 预览图 */}
-            {displayImg && (
+            {displayImg && !imgError && (
               <img
                 src={displayImg}
                 alt="preview"
                 className="max-w-full max-h-full object-contain"
+                onError={() => setImgError(true)}
               />
+            )}
+            {imgError && (
+              <div className="text-center px-6 max-w-xs">
+                <div className="text-amber text-sm leading-relaxed">{t.imgLoadFail}</div>
+              </div>
             )}
 
             {/* 切换原图/成品 */}
@@ -189,7 +311,7 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
                       : "text-fog-dim hover:text-fog"
                   }`}
                 >
-                  Original
+                  {t.original}
                 </button>
                 <button
                   onClick={() => setPreviewMode("processed")}
@@ -199,7 +321,7 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
                       : "text-fog-dim hover:text-fog"
                   }`}
                 >
-                  Developed
+                  {t.developed}
                 </button>
               </div>
             )}
@@ -209,7 +331,7 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
               onClick={() => fileRef.current?.click()}
               className="absolute bottom-4 right-4 btn-ghost text-xs"
             >
-              Replace photo
+              {t.replace}
             </button>
           </>
         )}
@@ -229,16 +351,16 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
       <div className="space-y-5">
         {/* 步骤 1：规格 */}
         <section className="card p-5">
-          <div className="section-title mb-4">01 / Target spec</div>
+          <div className="section-title mb-4">{t.step1}</div>
           <select
             className="input"
             value={spec?.id ?? ""}
             onChange={(e) => setSpec(getSpec(e.target.value))}
           >
-            <option value="">— Select specification —</option>
+            <option value="">{t.selectSpec}</option>
             {SPECS.map((s) => (
               <option key={s.id} value={s.id}>
-                {specLabel(s)}
+                {specLabel(s, lang)}
               </option>
             ))}
           </select>
@@ -253,13 +375,13 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
 
         {/* 步骤 2：处理 */}
         <section className="card p-5">
-          <div className="section-title mb-4">02 / Develop</div>
+          <div className="section-title mb-4">{t.step2}</div>
           <button
             onClick={runProcess}
             disabled={!origDataUrl || busy}
             className="btn-primary w-full"
           >
-            {busy ? "Developing…" : "Run AI development"}
+            {busy ? t.developing : t.runAI}
           </button>
           <label className="mt-3 flex items-start gap-2 text-xs text-fog-dim cursor-pointer">
             <input
@@ -269,20 +391,19 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
               className="mt-0.5 accent-accent"
             />
             <span>
-              <span className="text-fog">Privacy mode</span> — composite locally in browser,
-              photo never leaves your device
+              <span className="text-fog">{t.privacyLabel}</span> — {t.privacyDesc}
             </span>
           </label>
           {privacy && matteDataUrl && (
             <button onClick={runLocalComposite} disabled={busy} className="btn-ghost w-full mt-3 text-xs">
-              Re-composite locally
+              {t.reComposite}
             </button>
           )}
         </section>
 
         {/* 步骤 3：背景色 */}
         <section className="card p-5">
-          <div className="section-title mb-4">03 / Background</div>
+          <div className="section-title mb-4">{t.step3}</div>
           <div className="flex gap-3">
             {BG_OPTIONS.map((b) => (
               <button
@@ -297,19 +418,19 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
             ))}
           </div>
           <div className="mt-3 text-xs text-fog-mute font-mono capitalize">
-            Selected: <span className="text-accent">{bg}</span>
+            {t.selectedBg} <span className="text-accent">{bg}</span>
           </div>
         </section>
 
         {/* 步骤 4：压缩 & 合规 */}
         <section className="card p-5 space-y-3">
-          <div className="section-title mb-4">04 / Verify</div>
+          <div className="section-title mb-4">{t.step4}</div>
           <button
             onClick={runCompress}
             disabled={!processed || !spec || busy}
             className="btn-ghost w-full justify-between"
           >
-            <span>KB compression</span>
+            <span>{t.kbCompression}</span>
             {kb.used_kb != null && (
               <span className={`font-mono ${kb.ok ? "text-accent" : "text-amber"}`}>
                 {kb.used_kb}KB {kb.ok ? "✓" : "!"}
@@ -323,10 +444,10 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
             disabled={!processed || !spec || busy}
             className="btn-ghost w-full justify-between"
           >
-            <span>Compliance check</span>
+            <span>{t.complianceCheck}</span>
             {issues && (
               <span className={`font-mono ${passed ? "text-accent" : "text-amber"}`}>
-                {passed ? "PASS" : `${issues.length} issues`}
+                {passed ? t.pass : t.issues(issues.length)}
               </span>
             )}
           </button>
@@ -349,18 +470,18 @@ export default function IdPhotoEditor({ defaultSpecId }: { defaultSpecId?: strin
         {/* 步骤 5：导出 */}
         {processed && (
           <section className="card p-5 space-y-2">
-            <div className="section-title mb-4">05 / Export</div>
+            <div className="section-title mb-4">{t.step5}</div>
             <button
               onClick={() => download(processed, "idphoto.png")}
               className="btn-primary w-full"
             >
-              Download photo
+              {t.downloadPhoto}
             </button>
             <button onClick={printSheet} disabled={busy} className="btn-ghost w-full">
-              Print sheet (10 copies)
+              {t.printSheet}
             </button>
             <button onClick={deletePhotos} className="btn-danger w-full text-xs mt-2">
-              Delete my photos
+              {t.deleteMy}
             </button>
           </section>
         )}

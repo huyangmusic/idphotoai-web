@@ -9,6 +9,28 @@ type L = (typeof LANGS)[number];
 
 const TAG: Record<L, string> = { en: "en", zh: "zh-CN", ja: "ja-JP" };
 
+const PAGE_COPY: Record<L, {
+  size: string; fileSize: string; format: string; background: string;
+  pixels: string; kilobytes: string; imageType: string; color: string;
+  allSpecs: string; notFound: string; back: string;
+}> = {
+  en: {
+    size: "Size", fileSize: "File size", format: "Format", background: "Background",
+    pixels: "pixels", kilobytes: "kilobytes", imageType: "image type", color: "color",
+    allSpecs: "← All specs", notFound: "Spec not found", back: "← Back",
+  },
+  zh: {
+    size: "尺寸", fileSize: "文件大小", format: "格式", background: "背景",
+    pixels: "像素", kilobytes: "千字节", imageType: "图片格式", color: "颜色",
+    allSpecs: "← 全部规格", notFound: "规格不存在", back: "← 返回",
+  },
+  ja: {
+    size: "サイズ", fileSize: "ファイルサイズ", format: "形式", background: "背景",
+    pixels: "ピクセル", kilobytes: "キロバイト", imageType: "画像形式", color: "色",
+    allSpecs: "← すべての規格", notFound: "規格が見つかりません", back: "← 戻る",
+  },
+};
+
 function jsonLd(spec: ReturnType<typeof getSpec>, lang: L) {
   if (!spec) return null;
   const wa = {
@@ -69,8 +91,8 @@ export default function SpecPage({
     return (
       <main className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-2xl text-fog-dim mb-4">Spec not found</div>
-          <Link href={`/${lang}`} className="btn-ghost">← Back</Link>
+          <div className="text-2xl text-fog-dim mb-4">{PAGE_COPY[lang]?.notFound ?? "Spec not found"}</div>
+          <Link href={`/${lang}`} className="btn-ghost">{PAGE_COPY[lang]?.back ?? "← Back"}</Link>
         </div>
       </main>
     );
@@ -124,42 +146,42 @@ export default function SpecPage({
         {/* 规格数据 — 暗房"参数表" */}
         <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-px bg-ink-line border border-ink-line rounded-md overflow-hidden">
           <div className="bg-ink-soft px-5 py-4">
-            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">Size</div>
+            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">{PAGE_COPY[lang].size}</div>
             <div className="mono-data text-lg">
               {spec.min_dim[0]}×{spec.min_dim[1]}
               {spec.min_dim[0] !== spec.max_dim[0] && (
                 <span className="text-fog-mute"> – {spec.max_dim[0]}×{spec.max_dim[1]}</span>
               )}
             </div>
-            <div className="text-xs text-fog-mute mt-0.5">pixels</div>
+            <div className="text-xs text-fog-mute mt-0.5">{PAGE_COPY[lang].pixels}</div>
           </div>
           <div className="bg-ink-soft px-5 py-4">
-            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">File size</div>
+            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">{PAGE_COPY[lang].fileSize}</div>
             <div className="mono-data text-lg">{kb}</div>
-            <div className="text-xs text-fog-mute mt-0.5">kilobytes</div>
+            <div className="text-xs text-fog-mute mt-0.5">{PAGE_COPY[lang].kilobytes}</div>
           </div>
           <div className="bg-ink-soft px-5 py-4">
-            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">Format</div>
+            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">{PAGE_COPY[lang].format}</div>
             <div className="mono-data text-lg">{spec.format}</div>
-            <div className="text-xs text-fog-mute mt-0.5">image type</div>
+            <div className="text-xs text-fog-mute mt-0.5">{PAGE_COPY[lang].imageType}</div>
           </div>
           <div className="bg-ink-soft px-5 py-4">
-            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">Background</div>
+            <div className="text-xs text-fog-mute uppercase tracking-wider mb-1">{PAGE_COPY[lang].background}</div>
             <div className="mono-data text-lg capitalize">{spec.bg}</div>
-            <div className="text-xs text-fog-mute mt-0.5">color</div>
+            <div className="text-xs text-fog-mute mt-0.5">{PAGE_COPY[lang].color}</div>
           </div>
         </div>
       </section>
 
       {/* 编辑器 — 核心 */}
       <section className="relative z-10 px-8 pb-24 max-w-7xl mx-auto">
-        <IdPhotoEditor defaultSpecId={spec.id} />
+        <IdPhotoEditor defaultSpecId={spec.id} lang={lang} />
       </section>
 
       {/* Footer */}
       <footer className="relative z-10 px-8 py-8 border-t border-ink-line">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-xs text-fog-mute font-mono">
-          <Link href={`/${lang}`} className="hover:text-accent">← All specs</Link>
+          <Link href={`/${lang}`} className="hover:text-accent">{PAGE_COPY[lang].allSpecs}</Link>
           <div>IDPHOTOAI © 2026</div>
         </div>
       </footer>
