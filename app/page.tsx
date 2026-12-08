@@ -8,10 +8,9 @@ export default function Home() {
     <main className="relative min-h-screen">
       {/* 顶部导航 */}
       <nav className="relative z-10 flex items-center justify-between px-8 py-6 border-b border-ink-line">
-        <div className="flex items-center gap-3">
-          <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-          <span className="font-mono text-sm tracking-widest text-fog-dim">IDPHOTOAI</span>
-        </div>
+        <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <img src="/logo.svg" alt="IDPhotoAI" className="h-7" />
+        </Link>
         <div className="flex items-center gap-6 text-sm text-fog-dim">
           <Link href="/en" className="hover:text-accent transition-colors">EN</Link>
           <Link href="/zh" className="hover:text-accent transition-colors">中文</Link>

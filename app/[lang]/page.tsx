@@ -32,9 +32,8 @@ export default function LangIndex({ params }: { params: { lang: string } }) {
     <main lang={lang} className="relative min-h-screen">
       {/* 顶部 */}
       <nav className="relative z-10 flex items-center justify-between px-8 py-6 border-b border-ink-line">
-        <Link href="/" className="flex items-center gap-3 hover:opacity-80">
-          <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-          <span className="font-mono text-sm tracking-widest text-fog-dim">IDPHOTOAI</span>
+        <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <img src="/logo.svg" alt="IDPhotoAI" className="h-7" />
         </Link>
         <div className="flex items-center gap-6 text-sm text-fog-dim">
           <Link href="/en" className={lang === "en" ? "text-accent" : "hover:text-accent"}>EN</Link>

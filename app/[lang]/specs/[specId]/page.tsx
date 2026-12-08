@@ -114,9 +114,8 @@ export default function SpecPage({
 
       {/* 顶部 */}
       <nav className="relative z-10 flex items-center justify-between px-8 py-5 border-b border-ink-line">
-        <Link href={`/${lang}`} className="flex items-center gap-3 hover:opacity-80">
-          <span className="text-accent">←</span>
-          <span className="font-mono text-sm tracking-widest text-fog-dim">IDPHOTOAI</span>
+        <Link href={`/${lang}`} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+          <img src="/logo.svg" alt="IDPhotoAI" className="h-7" />
         </Link>
         <div className="flex items-center gap-6 text-sm text-fog-dim">
           {LANGS.map((l) => (

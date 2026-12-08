@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 32" fill="none">
+  <!-- 取景框 + 人像 icon -->
+  <g transform="translate(0,0)">
+    <!-- 底 -->
+    <rect x="0" y="0" width="32" height="32" rx="6" fill="#0a0a0f"/>
+    <!-- 取景框 四角 -->
+    <path d="M5 11 L5 7 Q5 5 7 5 L11 5" stroke="#5eead4" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M21 5 L25 5 Q27 5 27 7 L27 11" stroke="#5eead4" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M5 21 L5 25 Q5 27 7 27 L11 27" stroke="#5eead4" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M21 27 L25 27 Q27 27 27 25 L27 21" stroke="#5eead4" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- 人像剪影 -->
+    <circle cx="16" cy="13" r="3.5" fill="#fbbf24"/>
+    <path d="M9 24 Q9 19 16 19 Q23 19 23 24 Z" fill="#fbbf24"/>
+  </g>
+  <!-- 字标 -->
+  <text x="42" y="21" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="600" fill="#e7e5e4" letter-spacing="0.02em">IDPhoto<tspan fill="#5eead4">AI</tspan></text>
+</svg>
