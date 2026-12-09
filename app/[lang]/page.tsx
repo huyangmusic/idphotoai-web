@@ -126,10 +126,10 @@ export default function LangIndex({ params }: { params: { lang: string } }) {
             </div>
           </div>
 
-          {/* 右：示例照片对比 */}
-          <div className="relative h-[500px] hidden lg:block">
+          {/* 右：示例照片对比（手机端堆叠到下方） */}
+          <div className="relative h-[400px] lg:h-[500px] mt-12 lg:mt-0">
             {/* 主卡片：处理后示例 */}
-            <div className="absolute top-0 right-12 w-72 aspect-[3/4] card scanline overflow-hidden rotate-3 hover:rotate-0 transition-transform duration-500 group">
+            <div className="absolute top-0 right-8 lg:right-12 w-56 lg:w-72 aspect-[3/4] card scanline overflow-hidden rotate-3 hover:rotate-0 transition-transform duration-500 group">
               <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-amber/10" />
               <img
                 src="/examples/processed.png"
@@ -145,7 +145,7 @@ export default function LangIndex({ params }: { params: { lang: string } }) {
             </div>
 
             {/* 副卡片：原片示例 */}
-            <div className="absolute top-24 right-0 w-56 aspect-[3/4] card -rotate-6 hover:rotate-0 transition-transform duration-500">
+            <div className="absolute top-16 lg:top-24 right-0 w-40 lg:w-56 aspect-[3/4] card -rotate-6 hover:rotate-0 transition-transform duration-500">
               <div className="absolute inset-0 bg-gradient-to-tl from-amber/20 to-transparent" />
               <img
                 src="/examples/original.png"
